@@ -292,3 +292,10 @@ mark.prisma-hl.is-active {
     padding: 24px 14px 96px;
   }
 }
+
+@media (max-width: 768px) {
+  .topbar {
+    position: static !important;
+    padding: 10px 12px !important;
+  }
+}

@@ -1,4 +1,4 @@
-# PRISMA v1.0 — ПОЛНЫЙ ДАМП ПРОЕКТА (СОБРАН 2026-12-28T16:48:03.892Z)
+# PRISMA v1.0 — ПОЛНЫЙ ДАМП ПРОЕКТА (СОБРАН 2026-12-28T17:22:33.668Z)
 
 
 ================================================================================
@@ -11101,6 +11101,13 @@ mark.prisma-hl.is-active {
   }
   .reader-column {
     padding: 24px 14px 96px;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    position: static !important;
+    padding: 10px 12px !important;
   }
 }
 
