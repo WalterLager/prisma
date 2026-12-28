@@ -299,3 +299,15 @@ mark.prisma-hl.is-active {
     padding: 10px 12px !important;
   }
 }
+
+@media (max-width: 768px) {
+  header,
+  .topbar,
+  [class*="topbar"],
+  [class*="header"] {
+    position: relative !important;
+    top: auto !important;
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+}
