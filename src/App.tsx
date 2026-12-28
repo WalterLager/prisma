@@ -200,7 +200,8 @@ export const App: React.FC = () => {
             </div>
 
             <div style={sectionHeaderStyle}>РЕЖИМ БАЗЫ</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', marginBottom: '18px' }}>
+            <OpenInBrowserButton />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', marginBottom: '18px' }}>
               <button onClick={() => switchDomain('school')} style={navBtn(showSubjectList && current.domain === 'school')}><GraduationCap size={17} strokeWidth={2.3} /><span>Школьная программа</span></button>
               <button onClick={() => switchDomain('encyclopedia')} style={navBtn(showSubjectList && current.domain === 'encyclopedia')}><BookMarked size={17} strokeWidth={2.3} /><span>Энциклопедия и гайды</span></button>
               <button onClick={() => navigateTo({ view: 'bookmarks' })} style={navBtn(current.view === 'bookmarks')}>
