@@ -1,3 +1,4 @@
+import { OpenInBrowserButton } from './blocks/OpenInBrowserButton';
 import React, { useState, useEffect, useMemo } from 'react';
 import { loadAllKnowledgeNodes, hydrateKnowledgeNode } from './core/contentLoader';
 import { SUBJECT_CATALOG } from './core/subjects';
