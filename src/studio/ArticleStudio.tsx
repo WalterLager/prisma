@@ -226,6 +226,8 @@ ${bodyMd}
     setTimeout(() => setExportRewardInfo(null), 5500);
   };
 
+  
+
   return (
     <div style={{ padding: '28px 32px 80px', maxWidth: '1320px', margin: '0 auto' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px', marginBottom: '22px' }}>
@@ -419,7 +421,8 @@ ${bodyMd}
             <BlockRenderer key={i} block={b} />
           ))}
         </div>
-      </div>
+      
+</div>
     </div>
   );
 };

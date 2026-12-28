@@ -1,4 +1,4 @@
-# PRISMA v1.0 — ПОЛНЫЙ ДАМП ПРОЕКТА (СОБРАН 2026-12-28T17:26:36.367Z)
+# PRISMA v1.0 — ПОЛНЫЙ ДАМП ПРОЕКТА (СОБРАН 2026-12-28T17:33:36.569Z)
 
 
 ================================================================================
@@ -54,6 +54,212 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+
+================================================================================
+FILE: bot/prisma-bot.mjs
+================================================================================
+// Автономный бот-модератор Prisma (Node.js 20+, без внешних зависимостей)
+const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+const ADMIN_ID = String(process.env.ADMIN_CHAT_ID || '');
+const GH_TOKEN = process.env.GITHUB_TOKEN;
+const GH_REPO = process.env.GITHUB_REPO || 'WalterLager/prisma';
+
+if (!BOT_TOKEN || !GH_TOKEN || !ADMIN_ID) {
+  console.error('Задай переменные: TELEGRAM_BOT_TOKEN, ADMIN_CHAT_ID, GITHUB_TOKEN');
+  process.exit(1);
+}
+
+const TG_API = 'https://' + 'api.telegram.org/bot' + BOT_TOKEN;
+const GH_API = 'https://' + 'github.com' + GH_REPO + '/contents/';
+
+let offset = 0;
+
+async function tgCall(method, body) {
+  const res = await fetch(`${TG_API}/${method}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  return res.json();
+}
+
+// Загрузка или обновление файла в GitHub от твоего имени
+async function publishToGitHub(slug, markdownContent, authorTag) {
+  const filePath = `content/community/${slug}.md`;
+  const url = `${GH_API}${filePath}`;
+  const headers = {
+    Authorization: `Bearer ${GH_TOKEN}`,
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'Prisma-AutoBot'
+  };
+
+  let sha;
+  const check = await fetch(url, { headers });
+  if (check.ok) {
+    const existing = await check.json();
+    sha = existing.sha;
+  }
+
+  const putRes = await fetch(url, {
+    method: 'PUT',
+    headers,
+    body: JSON.stringify({
+      message: `feat(community): автопубликация ${slug} от ${authorTag}`,
+      content: Buffer.from(markdownContent, 'utf8').toString('base64'),
+      ...(sha ? { sha } : {})
+    })
+  });
+
+  if (!putRes.ok) {
+    const err = await putRes.text();
+    throw new Error(`GitHub PUT error: ${err}`);
+  }
+}
+
+// Удаление статьи из GitHub (ищет в content/community/ или по полному пути)
+async function deleteFromGitHub(slugOrPath) {
+  const clean = slugOrPath.replace(/[^a-zA-Z0-9_/-]/g, '');
+  const filePath = clean.includes('/') ? `${clean}.md` : `content/community/${clean}.md`;
+  const url = `${GH_API}${filePath}`;
+  const headers = {
+    Authorization: `Bearer ${GH_TOKEN}`,
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'Prisma-AutoBot'
+  };
+
+  const check = await fetch(url, { headers });
+  if (!check.ok) return false;
+  const existing = await check.json();
+
+  const delRes = await fetch(url, {
+    method: 'DELETE',
+    headers,
+    body: JSON.stringify({
+      message: `chore(moderation): удаление ${filePath}`,
+      sha: existing.sha
+    })
+  });
+  return delRes.ok;
+}
+
+function extractSlug(md) {
+  const titleMatch = md.match(/^title:\s*["']?(.+?)["']?\s*$/m);
+  const rawTitle = titleMatch ? titleMatch[1] : `post-${Date.now()}`;
+  const translitMap = { а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ы:'y',э:'e',ю:'yu',я:'ya' };
+  const latin = rawTitle.toLowerCase().split('').map((c) => translitMap[c] || c).join('');
+  return latin.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || `post-${Date.now()}`;
+}
+
+async function handleUpdate(upd) {
+  const msg = upd.message;
+  if (!msg) return;
+  const chatId = String(msg.chat.id);
+  const text = (msg.text || msg.caption || '').trim();
+  const sender = msg.from?.username ? `@${msg.from.username}` : `id:${chatId}`;
+
+  // 1. Админ-команда удаления: /del_slug или /delete slug
+  if (chatId === ADMIN_ID && (text.startsWith('/del_') || text.startsWith('/delete '))) {
+    const target = text.startsWith('/del_') ? text.slice(5).trim() : text.slice(8).trim();
+    const ok = await deleteFromGitHub(target);
+    await tgCall('sendMessage', {
+      chat_id: ADMIN_ID,
+      text: ok
+        ? `🗑 Статья «${target}» удалена из репозитория. Сайт обновится через ~40 сек.`
+        : `⚠️ Файл «${target}» не найден в content/community/.`
+    });
+    return;
+  }
+
+  // 2. Обработка жалобы от пользователя
+  if (text.startsWith('🚨 ЖАЛОБА НА СТАТЬЮ PRISMA')) {
+    const idMatch = text.match(/^ID:\s*(.+)$/m);
+    const repId = idMatch ? idMatch[1].trim() : '';
+    await tgCall('sendMessage', {
+      chat_id: ADMIN_ID,
+      text: `${text}\n\nОтправитель: ${sender}${repId ? `\nУдалить из сообщества: /del_${repId}` : ''}`
+    });
+    await tgCall('sendMessage', {
+      chat_id: chatId,
+      text: '✅ Жалоба передана модератору. Спасибо за помощь в поддержании качества Prisma!'
+    });
+    return;
+  }
+
+  // 3. Получение статьи (.md файл или вставленный текст с frontmatter ---)
+  let rawMd = '';
+  if (msg.document && msg.document.file_name?.endsWith('.md')) {
+    const fileInfo = await tgCall('getFile', { file_id: msg.document.file_id });
+    if (fileInfo.ok) {
+      const fileUrl = 'https://' + 'api.telegram.org/file/bot' + BOT_TOKEN + '/' + fileInfo.result.file_path;
+      const fileRes = await fetch(fileUrl);
+      rawMd = await fileRes.text();
+    }
+  } else if (text.startsWith('---') && text.includes('title:')) {
+    rawMd = text;
+  }
+
+  if (rawMd) {
+    if (rawMd.length < 180 || !rawMd.includes('title:') || !rawMd.includes('subject:')) {
+      await tgCall('sendMessage', {
+        chat_id: chatId,
+        text: '⚠️ Конспект слишком короткий или не хватает полей title / subject. Собери статью через Конструктор на сайте Prisma.'
+      });
+      return;
+    }
+
+    const slug = extractSlug(rawMd);
+    try {
+      await publishToGitHub(slug, rawMd, sender);
+      await tgCall('sendMessage', {
+        chat_id: chatId,
+        text: `🚀 Статья принята и автоматически отправлена на публикацию!\nОна появится в общей базе Prisma примерно через 40 секунд.`
+      });
+      if (chatId !== ADMIN_ID) {
+        await tgCall('sendMessage', {
+          chat_id: ADMIN_ID,
+          text: `📝 Автопубликация в Prisma!\nАвтор: ${sender}\nФайл: content/community/${slug}.md\n\nУдалить если дичь: /del_${slug}`
+        });
+      }
+    } catch (err) {
+      await tgCall('sendMessage', {
+        chat_id: ADMIN_ID,
+        text: `❌ Ошибка автопубликации (${slug}): ${err.message}`
+      });
+    }
+    return;
+  }
+
+  // 4. Приветствие на /start
+  if (text.startsWith('/start')) {
+    const isReport = text.includes('report_');
+    await tgCall('sendMessage', {
+      chat_id: chatId,
+      text: isReport
+        ? '📋 Текст жалобы уже скопирован в твой буфер обмена — просто вставь его сюда и отправь.'
+        : '👋 Привет! Я бот базы знаний Prisma.\n\n• Отправь сюда готовый .md-файл (или вставь код из Конструктора) — я сразу опубликую статью на сайте.\n• Если нашёл ошибку — нажми «Пожаловаться» под статьёй на сайте и пришли текст сюда.'
+    });
+  }
+}
+
+async function poll() {
+  console.log('Prisma AutoBot запущен...');
+  while (true) {
+    try {
+      const data = await tgCall('getUpdates', { offset, timeout: 30 });
+      if (data.ok && Array.isArray(data.result)) {
+        for (const upd of data.result) {
+          offset = upd.update_id + 1;
+          await handleUpdate(upd);
+        }
+      }
+    } catch (e) {
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+  }
+}
+
+poll();
 
 
 ================================================================================
@@ -4850,6 +5056,7 @@ import { BlockRenderer } from './BlockRenderer';
 import { WikiReferenceDrawer } from './WikiReferenceDrawer';
 import { LanguagePronounceBar } from './LanguagePronounceBar';
 import { ClassroomQuizModal } from './ClassroomQuizModal';
+import { ReportModal } from './ReportModal';
 import { VellumBridgeCard } from './VellumBridgeCard';
 import { ArticleSearchBar } from './ArticleSearchBar';
 import { ShieldCheck, GitCommit, Award, Eye, CheckCircle2, Share2, Check, ArrowUpRight, Search, Bookmark, FileSpreadsheet, Users } from 'lucide-react';
@@ -4878,6 +5085,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
   onSelectTopicLink
 }) => {
   const [copied, setCopied] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const [cheatSheetMode, setCheatSheetMode] = useState(false);
   const [ageConfirmedFor, setAgeConfirmedFor] = useState<string | null>(null);
   const [inArticleSearchOpen, setInArticleSearchOpen] = useState(false);
@@ -4995,7 +5203,8 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
             Мне исполнилось {node.ageRating === '18+' ? '18' : '16'} лет — открыть конспект
           </button>
         </div>
-      </main>
+            {reportOpen && <ReportModal nodeId={node.id} nodeTitle={node.title} onClose={() => setReportOpen(false)} />}
+    </main>
     );
   }
 
@@ -5228,6 +5437,25 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
           <CheckCircle2 size={16} />
           {isCompleted ? 'Узел изучен ✓' : 'Отметить тему изученной'}
         </button>
+          <button
+            onClick={() => setReportOpen(true)}
+            style={{
+              marginTop: "24px",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              background: "transparent",
+              color: "var(--text-secondary)",
+              border: "1px solid var(--border)",
+              borderRadius: "9px",
+              padding: "8px 13px",
+              fontSize: "12.5px",
+              fontWeight: 600,
+              cursor: "pointer"
+            }}
+          >
+            Пожаловаться
+          </button>
       </div>
 
       <section style={{ marginTop: '36px', paddingTop: '24px', borderTop: '1px solid var(--border)', fontSize: '13px' }}>
@@ -6786,6 +7014,154 @@ export const QuizBlock: React.FC<{ title?: string; content: string }> = ({ title
           )}
         </div>
       )}
+    </div>
+  );
+};
+
+
+================================================================================
+FILE: src/blocks/ReportModal.tsx
+================================================================================
+import React, { useState } from 'react';
+import { Flag, X, Send, Check } from 'lucide-react';
+
+interface ReportModalProps {
+  nodeId: string;
+  nodeTitle: string;
+  onClose: () => void;
+}
+
+const REASONS = [
+  'Фактическая ошибка или неточность',
+  'Нейрослоп / вода без смысла',
+  'Спам, реклама или нарушение правил',
+  'Сломанная формула или картинка'
+];
+
+export const ReportModal: React.FC<ReportModalProps> = ({ nodeId, nodeTitle, onClose }) => {
+  const [reason, setReason] = useState(REASONS[0]);
+  const [details, setDetails] = useState('');
+  const [sent, setSent] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const reportText = [
+      '🚨 ЖАЛОБА НА СТАТЬЮ PRISMA',
+      `Статья: ${nodeTitle}`,
+      `ID: ${nodeId}`,
+      `Причина: ${reason}`,
+      `Описание: ${details.trim() || 'Без дополнительного описания'}`
+    ].join('\n');
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(reportText).catch(() => {});
+    }
+
+    const botUrl = 'https://' + 't.me/prisma_edu_bot?start=report_' + encodeURIComponent(nodeId);
+    window.open(botUrl, '_blank', 'noopener,noreferrer');
+    setSent(true);
+  };
+
+  return (
+    <div className="quiz-modal-overlay">
+      <div className="quiz-modal-sheet" style={{ maxWidth: '480px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 800, fontSize: '16px', color: '#C83E3E' }}>
+            <Flag size={18} />
+            <span>Сообщить о проблеме в статье</span>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: '8px', padding: '6px', cursor: 'pointer', color: 'var(--text-primary)' }}
+          >
+            <X size={16} />
+          </button>
+        </div>
+
+        <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '14px' }}>
+          Материал: <strong style={{ color: 'var(--text-primary)' }}>{nodeTitle}</strong>
+        </div>
+
+        {sent ? (
+          <div style={{ background: 'var(--accent-soft)', border: '1px solid var(--accent)', borderRadius: '12px', padding: '16px', fontSize: '13.5px', lineHeight: 1.5 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 800, color: 'var(--accent)', marginBottom: '6px' }}>
+              <Check size={16} /> Текст жалобы скопирован!
+            </div>
+            Вставь скопированное сообщение в открывшийся чат <strong>@prisma_edu_bot</strong> и отправь — модератор сразу получит уведомление.
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {REASONS.map((r) => (
+                <label
+                  key={r}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '9px 12px',
+                    borderRadius: '9px',
+                    border: reason === r ? '1.5px solid var(--accent)' : '1px solid var(--border)',
+                    background: reason === r ? 'var(--accent-soft)' : 'var(--bg-surface)',
+                    fontSize: '13px',
+                    fontWeight: reason === r ? 700 : 500,
+                    cursor: 'pointer'
+                  }}
+                >
+                  <input
+                    type="radio"
+                    name="reason"
+                    checked={reason === r}
+                    onChange={() => setReason(r)}
+                    style={{ accentColor: 'var(--accent)' }}
+                  />
+                  <span>{r}</span>
+                </label>
+              ))}
+            </div>
+
+            <textarea
+              rows={3}
+              maxLength={400}
+              value={details}
+              onChange={(e) => setDetails(e.target.value)}
+              placeholder="Кратко опиши, что именно не так (до 400 символов)..."
+              style={{
+                width: '100%',
+                background: 'var(--bg-card)',
+                border: '1px solid var(--border)',
+                borderRadius: '10px',
+                padding: '10px 12px',
+                color: 'var(--text-primary)',
+                fontSize: '13.5px',
+                resize: 'vertical',
+                outline: 'none'
+              }}
+            />
+
+            <button
+              type="submit"
+              style={{
+                background: '#C83E3E',
+                color: '#FFFFFF',
+                border: 'none',
+                borderRadius: '10px',
+                padding: '11px 16px',
+                fontSize: '13.5px',
+                fontWeight: 700,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '7px'
+              }}
+            >
+              <Send size={15} /> Отправить жалобу в бот
+            </button>
+          </form>
+        )}
+      </div>
     </div>
   );
 };
@@ -10300,6 +10676,8 @@ ${bodyMd}
     setTimeout(() => setExportRewardInfo(null), 5500);
   };
 
+  
+
   return (
     <div style={{ padding: '28px 32px 80px', maxWidth: '1320px', margin: '0 auto' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px', marginBottom: '22px' }}>
@@ -10493,7 +10871,8 @@ ${bodyMd}
             <BlockRenderer key={i} block={b} />
           ))}
         </div>
-      </div>
+      
+</div>
     </div>
   );
 };

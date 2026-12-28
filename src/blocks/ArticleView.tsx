@@ -4,6 +4,7 @@ import { BlockRenderer } from './BlockRenderer';
 import { WikiReferenceDrawer } from './WikiReferenceDrawer';
 import { LanguagePronounceBar } from './LanguagePronounceBar';
 import { ClassroomQuizModal } from './ClassroomQuizModal';
+import { ReportModal } from './ReportModal';
 import { VellumBridgeCard } from './VellumBridgeCard';
 import { ArticleSearchBar } from './ArticleSearchBar';
 import { ShieldCheck, GitCommit, Award, Eye, CheckCircle2, Share2, Check, ArrowUpRight, Search, Bookmark, FileSpreadsheet, Users } from 'lucide-react';
@@ -32,6 +33,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
   onSelectTopicLink
 }) => {
   const [copied, setCopied] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const [cheatSheetMode, setCheatSheetMode] = useState(false);
   const [ageConfirmedFor, setAgeConfirmedFor] = useState<string | null>(null);
   const [inArticleSearchOpen, setInArticleSearchOpen] = useState(false);
@@ -149,7 +151,8 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
             Мне исполнилось {node.ageRating === '18+' ? '18' : '16'} лет — открыть конспект
           </button>
         </div>
-      </main>
+            {reportOpen && <ReportModal nodeId={node.id} nodeTitle={node.title} onClose={() => setReportOpen(false)} />}
+    </main>
     );
   }
 
@@ -382,6 +385,25 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
           <CheckCircle2 size={16} />
           {isCompleted ? 'Узел изучен ✓' : 'Отметить тему изученной'}
         </button>
+          <button
+            onClick={() => setReportOpen(true)}
+            style={{
+              marginTop: "24px",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              background: "transparent",
+              color: "var(--text-secondary)",
+              border: "1px solid var(--border)",
+              borderRadius: "9px",
+              padding: "8px 13px",
+              fontSize: "12.5px",
+              fontWeight: 600,
+              cursor: "pointer"
+            }}
+          >
+            Пожаловаться
+          </button>
       </div>
 
       <section style={{ marginTop: '36px', paddingTop: '24px', borderTop: '1px solid var(--border)', fontSize: '13px' }}>
