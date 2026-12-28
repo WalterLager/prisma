@@ -1,0 +1,1256 @@
+[
+  {
+    "path": "/content/ai/rag-embeddings-architecture.md",
+    "id": "ai-rag-embeddings",
+    "domain": "encyclopedia",
+    "subject": "Прикладной ИИ",
+    "topicGroup": "Архитектура LLM и промптинг",
+    "difficulty": "depth",
+    "ageRating": "0+",
+    "levelTag": "Advanced • Production RAG",
+    "title": "Векторные эмбеддинги, архитектура RAG и гибридный поиск в продакшене",
+    "subtitle": "Как построить систему ответов по закрытой базе знаний без галлюцинаций, почему чисто векторный поиск ошибается и зачем нужен Reranker",
+    "readTime": "14 мин",
+    "requires": [
+      "Контекстное окно и управление вниманием",
+      "Архитектура Transformer и механизм внимания (Self-Attention)"
+    ],
+    "unlocks": [
+      "Оценка качества RAG (RAGAS)",
+      "ИИ-агенты и вызов инструментов (Function Calling)"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 4670
+  },
+  {
+    "path": "/content/ai/transformer-self-attention-architecture.md",
+    "id": "ai-transformer-self-attention",
+    "domain": "encyclopedia",
+    "subject": "Прикладной ИИ",
+    "topicGroup": "Архитектура LLM и промптинг",
+    "difficulty": "depth",
+    "ageRating": "0+",
+    "levelTag": "Advanced • Vaswani et al. (NeurIPS 2017)",
+    "title": "Архитектура Transformer, механизм Self-Attention, KV-Cache и FlashAttention",
+    "subtitle": "Почему статья «Attention Is All You Need» совершила революцию в ИИ, как работают матрицы Query, Key, Value, позиционное кодирование RoPE и оптимизация памяти при инференсе",
+    "readTime": "14 мин",
+    "requires": [
+      "Векторные эмбеддинги",
+      "архитектура RAG и гибридный поиск в продакшене"
+    ],
+    "unlocks": [
+      "Мультимодальные модели (VLM)",
+      "Масштабирование нейросетей (Scaling Laws)"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 7216
+  },
+  {
+    "path": "/content/art/color-theory-oklch-typography.md",
+    "id": "art-color-oklch-typography",
+    "domain": "encyclopedia",
+    "subject": "Искусство и дизайн",
+    "topicGroup": "Композиция и типографика",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Альберс, Брингхерст и OKLCH",
+    "title": "Теория цвета, пространство OKLCH, контраст WCAG и модульная типографика",
+    "subtitle": "Почему классические RGB и HSL обманывают человеческий глаз, как настроить перцептивно ровную палитру и подобрать идеальный ритм шрифтов для длинного чтения",
+    "readTime": "12 мин",
+    "requires": [
+      "Композиция",
+      "визуальная иерархия",
+      "принципы Гештальта и «воздух»"
+    ],
+    "unlocks": [
+      "Модульные сетки и швейцарская школа типографики: математика в дизайне"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5919
+  },
+  {
+    "path": "/content/art/composition-and-contrast.md",
+    "id": "art-composition-contrast",
+    "domain": "encyclopedia",
+    "subject": "Искусство и дизайн",
+    "topicGroup": "Композиция и типографика",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Визуальный язык и Гештальт",
+    "title": "Композиция, визуальная иерархия, принципы Гештальта и «воздух»",
+    "subtitle": "Как управлять взглядом зрителя в интерфейсах и живописи, почему пустое пространство делает продукт дорогим и как законы восприятия работают без декоративного шума",
+    "readTime": "11 мин",
+    "requires": [
+      "Базовая геометрия"
+    ],
+    "unlocks": [
+      "Теория цвета",
+      "пространство OKLCH и модульная типографика"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5911
+  },
+  {
+    "path": "/content/art/modular-grids-swiss-design.md",
+    "id": "art-modular-grids-swiss-design",
+    "domain": "encyclopedia",
+    "subject": "Искусство и дизайн",
+    "topicGroup": "Композиция и типографика",
+    "difficulty": "depth",
+    "ageRating": "0+",
+    "levelTag": "Advanced • Швейцарская школа (Мюллер-Брокман)",
+    "title": "Модульные сетки и швейцарская школа типографики: математика в дизайне",
+    "subtitle": "Как Йозеф Мюллер-Брокман превратил хаотичную вёрстку в строгую инженерную систему, почему 12 колонок стали стандартом веба и как работает система 8pt Grid",
+    "readTime": "12 мин",
+    "requires": [
+      "Теория цвета",
+      "пространство OKLCH",
+      "контраст WCAG и модульная типографика"
+    ],
+    "unlocks": [
+      "Адаптивные CSS Grid-системы",
+      "Проектирование дизайн-систем"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5701
+  },
+  {
+    "path": "/content/astronomy/kepler-laws-orbital-mechanics.md",
+    "id": "astro-kepler-orbital-mechanics",
+    "domain": "school",
+    "subject": "Астрономия",
+    "topicGroup": "Небесная механика",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Небесная механика (Кеплер и Ньютон)",
+    "title": "Законы Кеплера, космические скорости и орбитальная механика",
+    "subtitle": "Почему планеты движутся по эллипсам, как спутники не падают на Землю, как рассчитать гомановский перелёт к Марсу и почему космонавты на МКС находятся в невесомости",
+    "readTime": "12 мин",
+    "requires": [
+      "Три закона Ньютона",
+      "инерциальные системы отсчёта и равнодействующая сил"
+    ],
+    "unlocks": [
+      "Эволюция звёзд",
+      "предел Чандрасекара и физика чёрных дыр"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5934
+  },
+  {
+    "path": "/content/astronomy/stellar-evolution-black-holes-hawking.md",
+    "id": "astro-stellar-evolution-hawking",
+    "domain": "school",
+    "subject": "Астрономия",
+    "topicGroup": "Астрофизика и космология",
+    "difficulty": "depth",
+    "ageRating": "0+",
+    "levelTag": "Advanced • Полный курс астрофизики",
+    "title": "Эволюция звёзд, предел Чандрасекара и физика чёрных дыр",
+    "subtitle": "От гравитационного коллапса газовых туманностей и термоядерного синтеза до нейтронных звёзд, горизонта событий и излучения Хокинга",
+    "readTime": "15 мин",
+    "requires": [
+      "Законы Кеплера",
+      "космические скорости и орбитальная механика",
+      "Законы термодинамики",
+      "энтропия и предельный КПД цикла Карно"
+    ],
+    "unlocks": [
+      "Общая теория относительности (ОТО)",
+      "Космология и расширение Вселенной"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 7709
+  },
+  {
+    "path": "/content/biology/atp-cellular-respiration-campbell.md",
+    "id": "bio-cellular-respiration-atp",
+    "domain": "school",
+    "subject": "Биология",
+    "topicGroup": "Клетка и обмен веществ",
+    "difficulty": "depth",
+    "ageRating": "0+",
+    "levelTag": "Advanced • Полный курс Campbell Biology",
+    "title": "Клеточное дыхание, цикл Кребса и синтез АТФ: биоэнергетика живой клетки",
+    "subtitle": "Как энергия химических связей глюкозы пошагово преобразуется в универсальную валюту АТФ через гликолиз, матрикс митохондрий и протонную турбину",
+    "readTime": "15 мин",
+    "requires": [
+      "Химическая связь и электроотрицательность: от ионной до металлической",
+      "Окислительно-восстановительные реакции (ОВР) и метод электронного баланса"
+    ],
+    "unlocks": [
+      "ДНК",
+      "репликация и синтез белка: центральная догма молекулярной биологии",
+      "Потенциал действия нейрона и работа ионных каналов"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6457
+  },
+  {
+    "path": "/content/biology/dna-replication-transcription-translation.md",
+    "id": "bio-dna-central-dogma",
+    "domain": "school",
+    "subject": "Биология",
+    "topicGroup": "Молекулярная биология и генетика",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Молекулярная биология (Campbell)",
+    "title": "ДНК, репликация, транскрипция и синтез белка: центральная догма биологии",
+    "subtitle": "Как генетический код из четырёх нуклеотидов превращается в живые белки и ферменты, как работают РНК-полимераза и рибосомы и как решать задачи по генетическому коду",
+    "readTime": "13 мин",
+    "requires": [
+      "Клеточное дыхание",
+      "цикл Кребса и синтез АТФ: биоэнергетика живой клетки"
+    ],
+    "unlocks": [
+      "Мутации и наследственные заболевания",
+      "Генная инженерия (CRISPR-Cas9)"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6571
+  },
+  {
+    "path": "/content/chemistry/chemical-bonds-electronegativity.md",
+    "id": "chem-bonds-electronegativity",
+    "domain": "school",
+    "subject": "Химия",
+    "topicGroup": "Строение вещества",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Химия (Zumdahl)",
+    "title": "Химическая связь, электроотрицательность, гибридизация и кристаллические решётки",
+    "subtitle": "Как по разности электроотрицательности Полинга предсказать тип связи, почему вода жидкая при комнатной температуре и как устроены алмаз, графит и металлы",
+    "readTime": "12 мин",
+    "requires": [
+      "Строение атома",
+      "Таблица Менделеева и валентные электроны"
+    ],
+    "unlocks": [
+      "Окислительно-восстановительные реакции (ОВР)",
+      "электронный баланс и электролиз"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 7466
+  },
+  {
+    "path": "/content/chemistry/redox-reactions-electrochemistry.md",
+    "id": "chem-redox-reactions",
+    "domain": "school",
+    "subject": "Химия",
+    "topicGroup": "Химические реакции",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Полный курс ОВР и электрохимии",
+    "title": "Окислительно-восстановительные реакции (ОВР), электронный баланс и электролиз",
+    "subtitle": "Как безошибочно находить окислитель и восстановитель, уравнивать сложные реакции в кислой и щелочной среде и понимать работу аккумуляторов",
+    "readTime": "14 мин",
+    "requires": [
+      "Химическая связь и электроотрицательность: от ионной до металлической"
+    ],
+    "unlocks": [
+      "Электрохимия",
+      "коррозия металлов и гальванические элементы"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6699
+  },
+  {
+    "path": "/content/civics/civil-law-contracts-liability.md",
+    "id": "civ-civil-law-contracts",
+    "domain": "school",
+    "subject": "Обществоведение",
+    "topicGroup": "Гражданское право",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Полный курс гражданского права",
+    "title": "Гражданское право: собственность, сделки, договоры и защита прав потребителя",
+    "subtitle": "Как устроены имущественные и личные неимущественные отношения, чем правоспособность отличается от дееспособности и как не попасть на кабальный договор",
+    "readTime": "14 мин",
+    "requires": [
+      "Правовое государство",
+      "разделение властей и система сдержек и противовесов"
+    ],
+    "unlocks": [
+      "Трудовое право",
+      "Предпринимательское и корпоративное право"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 7029
+  },
+  {
+    "path": "/content/civics/separation-of-powers-montesquieu.md",
+    "id": "civ-separation-of-powers",
+    "domain": "school",
+    "subject": "Обществоведение",
+    "topicGroup": "Государство и право",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Теория государства и права (Монтескьё)",
+    "title": "Правовое государство, разделение властей и система сдержек и противовесов",
+    "subtitle": "Как устроена архитектура современного государства (по труду Шарля Монтескьё «О духе законов»), признаки правового государства и отличие президентской республики от парламентской",
+    "readTime": "12 мин",
+    "requires": [
+      "Статуты Великого Княжества Литовского (1529",
+      "1566",
+      "1588): конституционная мысль XVI века"
+    ],
+    "unlocks": [
+      "Гражданское право: собственность",
+      "сделки",
+      "договоры и защита прав потребителя"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6121
+  },
+  {
+    "path": "/content/cs/database-indexes-btree-kleppmann.md",
+    "id": "cs-db-indexes-acid-kleppmann",
+    "domain": "encyclopedia",
+    "subject": "Программирование и CS",
+    "topicGroup": "Базы данных и системный дизайн",
+    "difficulty": "depth",
+    "ageRating": "0+",
+    "levelTag": "Advanced • Martin Kleppmann (DDIA)",
+    "title": "Индексы в базах данных (B-Tree и LSM), составные ключи и транзакции ACID",
+    "subtitle": "Почему поиск без индекса кладёт продакшн-сервер, как B-дерево находит запись среди миллиарда строк за 3 чтения с диска и как WAL гарантирует сохранность денег",
+    "readTime": "13 мин",
+    "requires": [
+      "Асимптотика алгоритмов (Big-O)",
+      "рекуррентные оценки и бинарный поиск",
+      "Стек и Куча в оперативной памяти: от регистров процессора до утечек и кэш-промахов"
+    ],
+    "unlocks": [
+      "Репликация и шардирование баз данных",
+      "Распределённые транзакции"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6580
+  },
+  {
+    "path": "/content/cs/engineered-vibecoding.md",
+    "id": "cs-engineered-vibecoding",
+    "domain": "encyclopedia",
+    "subject": "Программирование и CS",
+    "topicGroup": "Инженерный вайбкодинг",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Архитектура и работа с LLM",
+    "title": "Инженерный вайбкодинг: как управлять ИИ и не утонуть в спагетти-коде",
+    "subtitle": "Системная методология разработки с языковыми моделями: декомпозиция на микромодули, контракты типов, детектор галлюцинаций и управление контекстным окном",
+    "readTime": "12 мин",
+    "requires": [
+      "TypeScript в продакшене: интерфейсы",
+      "Union-типы",
+      "Дженерики и Type Guards"
+    ],
+    "unlocks": [
+      "Декомпозиция модулей",
+      "Автоматизированные пайплайны сборки (CI/CD)"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5634
+  },
+  {
+    "path": "/content/cs/http-tls-dns-network-stack.md",
+    "id": "cs-http-tls-dns-stack",
+    "domain": "encyclopedia",
+    "subject": "Программирование и CS",
+    "topicGroup": "Сети и системный дизайн",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Сетевой стек и протоколы",
+    "title": "Что происходит за 100 миллисекунд при открытии сайта: DNS, TCP, TLS 1.3 и HTTP/3",
+    "subtitle": "Полный путь сетевого пакета от нажатия Enter в адресной строке браузера до безопасной отрисовки страницы на экране, рукопожатия и ускорение через QUIC",
+    "readTime": "13 мин",
+    "requires": [
+      "Двоичная система",
+      "Базовая архитектура клиент-сервер"
+    ],
+    "unlocks": [
+      "Индексы в базах данных (B-Tree) и транзакции ACID"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 7330
+  },
+  {
+    "path": "/content/cs/memory-stack-heap.md",
+    "id": "cs-stack-heap",
+    "domain": "encyclopedia",
+    "subject": "Программирование и CS",
+    "topicGroup": "Память и архитектура",
+    "difficulty": "depth",
+    "ageRating": "0+",
+    "levelTag": "Advanced • Архитектура памяти",
+    "title": "Стек и Куча в оперативной памяти: от регистров процессора до утечек и кэш-промахов",
+    "subtitle": "Как устроено адресное пространство процесса, почему проход по массиву в 50 раз быстрее связного списка и как работают GC и Ownership",
+    "readTime": "14 мин",
+    "requires": [
+      "Переменные и типы данных",
+      "Двоичная система"
+    ],
+    "unlocks": [
+      "Модель владения (Ownership) и заимствования в Rust",
+      "Индексы в базах данных (B-Tree)"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5282
+  },
+  {
+    "path": "/content/cs/rust-enums-pattern-matching.md",
+    "id": "cs-rust-enums-pattern-matching",
+    "domain": "encyclopedia",
+    "subject": "Программирование и CS",
+    "topicGroup": "Языки и синтаксис",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • The Rust Book (Алгебраические типы)",
+    "title": "Перечисления (Enum), Option, Result, оператор ? и Pattern Matching в Rust",
+    "subtitle": "Почему в Rust физически не существует null и исключений try/catch, как алгебраические типы данных моделируют состояния системы и почему match мощнее switch",
+    "readTime": "12 мин",
+    "requires": [
+      "Модель владения (Ownership)",
+      "заимствования и времена жизни (Lifetimes) в Rust"
+    ],
+    "unlocks": [
+      "Многопоточность в Rust (Send & Sync)",
+      "Асинхронный рантайм Tokio"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5828
+  },
+  {
+    "path": "/content/cs/rust-ownership-model.md",
+    "id": "cs-rust-ownership",
+    "domain": "encyclopedia",
+    "subject": "Программирование и CS",
+    "topicGroup": "Языки и синтаксис",
+    "difficulty": "depth",
+    "ageRating": "0+",
+    "levelTag": "Advanced • Полный курс The Rust Book",
+    "title": "Модель владения (Ownership), заимствования и времена жизни (Lifetimes) в Rust",
+    "subtitle": "Как компилятор Rust гарантирует безопасность памяти и отсутствие гонок данных без сборщика мусора и накладных расходов в рантайме",
+    "readTime": "15 мин",
+    "requires": [
+      "Стек и Куча в оперативной памяти: от регистров процессора до утечек и кэш-промахов"
+    ],
+    "unlocks": [
+      "Перечисления (Enum)",
+      "Option",
+      "Result и Pattern Matching в Rust",
+      "Многопоточность (Send & Sync)"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6312
+  },
+  {
+    "path": "/content/cs/typescript-strict-patterns.md",
+    "id": "cs-typescript-strict",
+    "domain": "encyclopedia",
+    "subject": "Программирование и CS",
+    "topicGroup": "Языки и синтаксис",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Строгая типизация (TypeScript)",
+    "title": "TypeScript в продакшене: интерфейсы, Union-типы, Дженерики и Type Guards",
+    "subtitle": "Как превратить компилятор TypeScript в бесплатного тестировщика, поймать 80% багов до запуска браузера и отказаться от опасного типа any",
+    "readTime": "12 мин",
+    "requires": [
+      "Переменные и объекты в JavaScript"
+    ],
+    "unlocks": [
+      "Инженерный вайбкодинг: как управлять ИИ и не утонуть в спагетти-коде"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5567
+  },
+  {
+    "path": "/content/economics/inflation-central-bank-rates.md",
+    "id": "econ-inflation-central-bank-rates",
+    "domain": "encyclopedia",
+    "subject": "Экономика и финансы",
+    "topicGroup": "Макроэкономика и денежно-кредитная политика",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Макроэкономика и монетарная политика",
+    "title": "Инфляция, ключевая ставка Центрального банка и покупательная способность денег",
+    "subtitle": "Почему избыток дешёвых денег разгоняет цены, как повышение ставки рефинансирования охлаждает экономику, что такое уравнение Фишера и чем опасна дефляция",
+    "readTime": "13 мин",
+    "requires": [
+      "Спрос",
+      "предложение",
+      "равновесная цена",
+      "эластичность и альтернативные издержки"
+    ],
+    "unlocks": [
+      "Валютные курсы и платёжный баланс",
+      "Облигации и доходность капитала"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6583
+  },
+  {
+    "path": "/content/economics/supply-demand-mankiw.md",
+    "id": "econ-supply-demand-mankiw",
+    "domain": "encyclopedia",
+    "subject": "Экономика и финансы",
+    "topicGroup": "Микроэкономика и рынки",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Микроэкономика (Gregory Mankiw)",
+    "title": "Спрос, предложение, равновесная цена, эластичность и альтернативные издержки",
+    "subtitle": "Фундаментальные законы рыночной экономики по Грегори Мэнкью: как цена балансирует рынок, почему потолок цен рождает дефицит и как принимать решения через альтернативные издержки",
+    "readTime": "13 мин",
+    "requires": [
+      "Проценты и графики функций"
+    ],
+    "unlocks": [
+      "Юнит-экономика продукта: CAC",
+      "LTV",
+      "когорты",
+      "маржа и точка безубыточности"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6010
+  },
+  {
+    "path": "/content/economics/unit-economics-ltv-cac.md",
+    "id": "econ-unit-economics-ltv-cac",
+    "domain": "encyclopedia",
+    "subject": "Экономика и финансы",
+    "topicGroup": "Юнит-экономика и бизнес-модели",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Полный разбор Unit Economics",
+    "title": "Юнит-экономика продукта: CAC, LTV, когорты, маржа и точка безубыточности",
+    "subtitle": "Как посчитать реальную прибыль с одного клиента, не попасть в кассовый разрыв при масштабировании рекламы и управлять оттоком",
+    "readTime": "14 мин",
+    "requires": [
+      "Спрос",
+      "предложение",
+      "равновесная цена и альтернативные издержки"
+    ],
+    "unlocks": [
+      "Инфляция",
+      "ключевая ставка Центрального банка и покупательная способность денег"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6840
+  },
+  {
+    "path": "/content/engineering/cad-tolerances-fits-3dprinting.md",
+    "id": "eng-cad-tolerances-fits",
+    "domain": "encyclopedia",
+    "subject": "Инженерия и САПР",
+    "topicGroup": "Проектирование и производство",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Допуски ЕСДП и CAD/CAM",
+    "title": "Допуски, посадки, шероховатость и усадка материалов в САПР и 3D-печати",
+    "subtitle": "Почему вал диаметром 10.00 мм не входит в отверстие 10.00 мм, как работает система отверстия и вала (H7/g6) и какие зазоры закладывать для PLA, PETG и ЧПУ",
+    "readTime": "13 мин",
+    "requires": [
+      "Механическое напряжение",
+      "деформация",
+      "диаграмма растяжения и закон Гука"
+    ],
+    "unlocks": [
+      "Проектирование корпусов и защёлок (Snap-Fit)",
+      "Подготовка к ЧПУ-фрезеровке"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6487
+  },
+  {
+    "path": "/content/engineering/stress-strain-hooke-law.md",
+    "id": "eng-stress-strain-hooke",
+    "domain": "encyclopedia",
+    "subject": "Инженерия и САПР",
+    "topicGroup": "Сопротивление материалов и расчёты",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Сопромат (Тимошенко)",
+    "title": "Механическое напряжение, деформация, диаграмма растяжения и закон Гука",
+    "subtitle": "Как инженеры рассчитывают прочность деталей и 3D-моделей до изготовления, чем предел текучести отличается от предела прочности и как выбирать коэффициент запаса",
+    "readTime": "13 мин",
+    "requires": [
+      "Закон Ома",
+      "Векторы и площадь сечения"
+    ],
+    "unlocks": [
+      "Допуски",
+      "посадки и усадка материалов в САПР и 3D-печати"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6648
+  },
+  {
+    "path": "/content/geography/climate-cyclones-gulfstream.md",
+    "id": "geo-climate-cyclones",
+    "domain": "school",
+    "subject": "География",
+    "topicGroup": "Атмосфера и климат",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Климатология и синоптика",
+    "title": "Атмосферная циркуляция, циклоны, сила Кориолиса и климат Европы",
+    "subtitle": "Почему города на одной географической широте имеют разницу зимних температур в 25 градусов, как работают пассаты, муссоны и синоптические фронты",
+    "readTime": "13 мин",
+    "requires": [
+      "Тектоника литосферных плит: почему движутся материки и растут горы"
+    ],
+    "unlocks": [
+      "Природные зоны Евразии",
+      "Синоптическая карта и прогноз погоды"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5901
+  },
+  {
+    "path": "/content/geography/plate-tectonics-lithosphere.md",
+    "id": "geo-plate-tectonics-lithosphere",
+    "domain": "school",
+    "subject": "География",
+    "topicGroup": "Литосфера и рельеф Земли",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Полный курс литосферы",
+    "title": "Тектоника литосферных плит: почему движутся материки и растут горы",
+    "subtitle": "От гипотезы дрейфа континентов Альфреда Вегенера до спрединга океанического дна, зон субдукции, землетрясений и геологии Восточно-Европейской платформы",
+    "readTime": "13 мин",
+    "requires": [
+      "Базовые представления о материках и океанах"
+    ],
+    "unlocks": [
+      "Атмосферная циркуляция",
+      "циклоны и почему в Европе мягкий климат"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 7527
+  },
+  {
+    "path": "/content/history/great-geographical-discoveries.md",
+    "id": "hist-world-geographical-discoveries",
+    "domain": "school",
+    "subject": "Всемирная история",
+    "topicGroup": "Раннее Новое время",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • XV–XVI века",
+    "title": "Великие географические открытия и Колумбов обмен",
+    "subtitle": "Экономические причины морской экспансии Испании и Португалии, кругосветное плавание Магеллана, колониальный раздел мира и глобальная революция цен",
+    "readTime": "12 мин",
+    "requires": [
+      "Средневековая торговля",
+      "Устройство парусного флота и компас"
+    ],
+    "unlocks": [
+      "Промышленная революция XVIII–XIX веков: переход от мануфактуры к фабрике"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5414
+  },
+  {
+    "path": "/content/history/industrial-revolution-braudel.md",
+    "id": "hist-world-industrial-revolution",
+    "domain": "school",
+    "subject": "Всемирная история",
+    "topicGroup": "Новое время и индустриализация",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Фернан Бродель и экономическая история",
+    "title": "Промышленная революция XVIII–XIX веков: переход от мануфактуры к фабрике",
+    "subtitle": "Как паровая машина Джеймса Уатта разорвала «мальтузианскую ловушку», почему индустриализация началась именно в Великобритании и как возник современный мир",
+    "readTime": "13 мин",
+    "requires": [
+      "Великие географические открытия и Колумбов обмен"
+    ],
+    "unlocks": [
+      "Урбанизация и формирование среднего класса",
+      "Экономические циклы XIX века"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6690
+  },
+  {
+    "path": "/content/history/polotsk-principality-origins.md",
+    "id": "hist-bel-polotsk-principality",
+    "domain": "school",
+    "subject": "История Беларуси",
+    "topicGroup": "Древняя государственность",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • IX–XII века • ЦТ / ЦЭ",
+    "title": "Полоцкое княжество: первая государственность на белорусских землях",
+    "subtitle": "От Рогволода, Изяслава и расцвета при Всеславе Чародее до просветительницы Евфросинии Полоцкой, Софийского собора и вечевого строя",
+    "readTime": "12 мин",
+    "requires": [
+      "Расселение восточных славян",
+      "Путь «из варяг в греки»"
+    ],
+    "unlocks": [
+      "Статуты Великого Княжества Литовского (1529",
+      "1566",
+      "1588): конституционная мысль XVI века"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6071
+  },
+  {
+    "path": "/content/history/statutes-gdl-1588.md",
+    "id": "hist-bel-statutes-1588",
+    "domain": "school",
+    "subject": "История Беларуси",
+    "topicGroup": "Право и государственность ВКЛ",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Источники права ВКЛ",
+    "title": "Статуты Великого Княжества Литовского (1529, 1566, 1588): конституционная мысль XVI века",
+    "subtitle": "Как свод законов Льва Сапеги и Остафия Воловича закрепил верховенство права, презумпцию невиновности, разделение властей и веротерпимость в Европе",
+    "readTime": "14 мин",
+    "requires": [
+      "Полоцкое княжество: первая государственность на белорусских землях",
+      "Образование ВКЛ и Магдебургское право"
+    ],
+    "unlocks": [
+      "Правовое государство",
+      "разделение властей и система сдержек и противовесов",
+      "Конституция 3 мая 1791 года"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6844
+  },
+  {
+    "path": "/content/informatics/big-o-binary-search-cormen.md",
+    "id": "inf-big-o-binary-search",
+    "domain": "school",
+    "subject": "Информатика",
+    "topicGroup": "Алгоритмы и сложность",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Полный курс CLRS (Кормен)",
+    "title": "Асимптотика алгоритмов (Big-O), рекуррентные оценки и бинарный поиск",
+    "subtitle": "Как математически сравнивать эффективность программ, находить границы в отсортированных данных без багов и избегать квадратичной деградации",
+    "readTime": "14 мин",
+    "requires": [
+      "Массивы и индексы",
+      "Логарифмы и степени двойки"
+    ],
+    "unlocks": [
+      "Индексы в базах данных (B-Tree) и транзакции ACID",
+      "Стек и Куча в оперативной памяти"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6300
+  },
+  {
+    "path": "/content/languages/belarusian-akanne-yakanne.md",
+    "id": "bel-akanne-yakanne",
+    "domain": "school",
+    "subject": "Белорусский язык",
+    "topicGroup": "Арфаграфія і фанетыка",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • B1–B2 • ЦТ / ЦЭ",
+    "title": "Аканне, яканне і чаргаванне галосных у беларускай мове без памылак",
+    "subtitle": "Сістэмны алгарытм напісання галосных О, Э, А, Е, Ё, Я ў ненаціскных складах, выключэнні ў запазычаных словах і пасткі экзаменацыйных тэстаў",
+    "readTime": "12 мин",
+    "requires": [
+      "Націск у слове",
+      "Подзел на склады"
+    ],
+    "unlocks": [
+      "Правапіс запазычаных слоў",
+      "Чаргаванне зычных"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5509
+  },
+  {
+    "path": "/content/languages/chinese-tones-svo-measure-words.md",
+    "id": "zho-tones-svo-basics",
+    "domain": "school",
+    "subject": "Китайский язык",
+    "topicGroup": "Фонетика и базовая грамматика",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • HSK 1–3 • Путунхуа",
+    "title": "Логика китайского языка: 4 тона, сандхи тонов, порядок слов SVO и счётные слова",
+    "subtitle": "Как устроен аналитический язык без падежей и спряжений, почему высота голоса меняет смысл слова, как работают счётные слова и частица 了 (le)",
+    "readTime": "12 мин",
+    "requires": [
+      "Фонетическая транскрипция Пиньинь (Pinyin)"
+    ],
+    "unlocks": [
+      "Базовые ключи иероглифов",
+      "Модальная частица 了 (le)"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6118
+  },
+  {
+    "path": "/content/languages/english-conditionals-c1.md",
+    "id": "eng-conditionals-c1",
+    "domain": "school",
+    "subject": "Английский язык",
+    "topicGroup": "Сложный синтаксис",
+    "difficulty": "depth",
+    "ageRating": "0+",
+    "levelTag": "Advanced • C1–C2 • Michael Swan",
+    "title": "Условные предложения (Conditionals 0, 1, 2, 3, Mixed) и формальная инверсия",
+    "subtitle": "Полная система нереальных условий, сожалений о прошлом, смешанных временных пластов, конструкций I wish / If only и инверсии без союза if",
+    "readTime": "13 мин",
+    "requires": [
+      "Система времён английского глагола: логика выбора без зубрёжки таблиц"
+    ],
+    "unlocks": [
+      "Сослагательное наклонение (Subjunctive Mood)",
+      "Академическое эссе"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6438
+  },
+  {
+    "path": "/content/languages/english-tenses-system.md",
+    "id": "eng-tenses-b1-b2",
+    "domain": "school",
+    "subject": "Английский язык",
+    "topicGroup": "Грамматика и времена",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • B1–B2 • Raymond Murphy",
+    "title": "Система времён английского глагола: логика выбора без зубрёжки таблиц",
+    "subtitle": "Две оси координат (время и аспект), живые контрасты Present Perfect vs Past Simple, глаголы состояния (Stative Verbs) и главные экзаменационные ловушки",
+    "readTime": "13 мин",
+    "requires": [
+      "Базовый порядок слов (SVO)",
+      "Глагол to be"
+    ],
+    "unlocks": [
+      "Условные предложения (Conditionals 0",
+      "1",
+      "2",
+      "3 и Mixed)"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6512
+  },
+  {
+    "path": "/content/languages/french-articles-structure.md",
+    "id": "fra-articles-basics",
+    "domain": "school",
+    "subject": "Французский язык",
+    "topicGroup": "Грамматика и артикли",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • A2–B1 • Французская грамматика",
+    "title": "Французские артикли: определённый, неопределённый, частичный и слитный",
+    "subtitle": "Почему во французском языке род и число слышны только по артиклю, как различать «целый торт» и «кусок торта» и когда артикль исчезает",
+    "readTime": "11 мин",
+    "requires": [
+      "Род существительных (le / la)",
+      "Фонетика и правила чтения"
+    ],
+    "unlocks": [
+      "Предлоги места (à",
+      "de",
+      "en)",
+      "Прошедшее время Passé Composé"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5870
+  },
+  {
+    "path": "/content/languages/german-word-order-tekamolo.md",
+    "id": "deu-word-order-tekamolo",
+    "domain": "school",
+    "subject": "Немецкий язык",
+    "topicGroup": "Синтаксис и порядок слов",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • A2–B1 • Немецкий синтаксис",
+    "title": "Железный порядок слов в немецком предложении: правило V2, Satzklammer и TeKaMoLo",
+    "subtitle": "Почему изменяемый глагол всегда стоит на втором месте, куда улетают отделяемые приставки и инфинитивы, как работает рамочная конструкция и придаточные предложения",
+    "readTime": "12 мин",
+    "requires": [
+      "Личные местоимения",
+      "Спряжение глаголов в Präsens"
+    ],
+    "unlocks": [
+      "Придаточные предложения (weil",
+      "dass",
+      "wenn)",
+      "Перфект (Perfekt)"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5594
+  },
+  {
+    "path": "/content/languages/russian-punctuation-participles.md",
+    "id": "rus-punctuation-participles",
+    "domain": "school",
+    "subject": "Русский язык",
+    "topicGroup": "Пунктуация и синтаксис",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • B1–B2 • ЕГЭ / ЦТ / ЦЭ",
+    "title": "Запятые при причастных и деепричастных оборотах без зубрёжки",
+    "subtitle": "Геометрический алгоритм определения границ оборота, правило «хозяин и свита», исключения с местоимениями и экзаменационные ловушки с союзом И",
+    "readTime": "12 мин",
+    "requires": [
+      "Н и НН в прилагательных без зубрежки"
+    ],
+    "unlocks": [
+      "Сложноподчинённые предложения и стык союзов"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6414
+  },
+  {
+    "path": "/content/languages/spanish-ser-estar-past.md",
+    "id": "spa-ser-estar-b1",
+    "domain": "school",
+    "subject": "Испанский язык",
+    "topicGroup": "Глаголы и времена",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • B1–B2 • Gramática de uso",
+    "title": "Ser против Estar, прилагательные-хамелеоны и выбор прошедшего времени (Indefinido vs Imperfecto)",
+    "subtitle": "Главная философия испанского языка: постоянная сущность против состояния в моменте, смена смысла прилагательных и искусство повествования в прошлом",
+    "readTime": "12 мин",
+    "requires": [
+      "Спряжение правильных глаголов в Presente"
+    ],
+    "unlocks": [
+      "Сослагательное наклонение (Subjuntivo)",
+      "Перифразы движения"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5305
+  },
+  {
+    "path": "/content/literature/plot-composition-lotman.md",
+    "id": "lit-plot-composition-lotman",
+    "domain": "school",
+    "subject": "Литература",
+    "topicGroup": "Теория литературы и анализ текста",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Поэтика и анализ (Ю. Лотман)",
+    "title": "Фабула, сюжет и композиция: как разбирать любой текст без «воды»",
+    "subtitle": "Инженерный метод анализа художественного произведения по трудам Юрия Лотмана и формалистов: хронология против авторского монтажа и архитектура конфликта",
+    "readTime": "12 мин",
+    "requires": [
+      "Стихотворные размеры без путаницы: ямб",
+      "хорей",
+      "дактиль",
+      "амфибрахий и анапест"
+    ],
+    "unlocks": [
+      "Анализ лирического текста",
+      "Написание аргументированного эссе"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5195
+  },
+  {
+    "path": "/content/literature/versification-meters-rhyme.md",
+    "id": "lit-versification-meters",
+    "domain": "school",
+    "subject": "Литература",
+    "topicGroup": "Поэтика и стихосложение",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Поэтика и метрика",
+    "title": "Стихотворные размеры без путаницы: ямб, хорей, дактиль, амфибрахий и анапест",
+    "subtitle": "Строгий математический алгоритм определения любого силлабо-тонического размера за 10 секунд, пиррихий, спондей и способы рифмовки",
+    "readTime": "12 мин",
+    "requires": [
+      "Слоги и ударение в слове"
+    ],
+    "unlocks": [
+      "Фабула",
+      "сюжет и композиция: как разбирать любой текст без «воды»"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5039
+  },
+  {
+    "path": "/content/math/integrals-area-fundamental-theorem.md",
+    "id": "math-integrals-newton-leibniz",
+    "domain": "school",
+    "subject": "Математика",
+    "topicGroup": "Математический анализ",
+    "difficulty": "depth",
+    "ageRating": "0+",
+    "levelTag": "Advanced • Полный курс матана",
+    "title": "Первообразная, определённый интеграл и формула Ньютона — Лейбница",
+    "subtitle": "От сумм Римана и геометрического смысла площади под кривой до вычисления работы силы, объёмов тел вращения и несобственных интегралов",
+    "readTime": "15 мин",
+    "requires": [
+      "Производная и исследование функций: полный курс подготовки"
+    ],
+    "unlocks": [
+      "Дифференциальные уравнения",
+      "Теория вероятностей и плотность распределения"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6228
+  },
+  {
+    "path": "/content/math/quadratic-equations-vieta.md",
+    "id": "math-quadratic-vieta",
+    "domain": "school",
+    "subject": "Математика",
+    "topicGroup": "Алгебра и уравнения",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Алгебра (ЦТ / ЦЭ / ЕГЭ)",
+    "title": "Квадратные уравнения, дискриминант, теорема Виета и разложение на множители",
+    "subtitle": "Геометрический смысл корней параболы, полный алгоритм решения полных и неполных уравнений, устный подбор по теореме Виета и лайфхак с суммой коэффициентов",
+    "readTime": "12 мин",
+    "requires": [
+      "Линейные уравнения",
+      "Степени и квадратный корень"
+    ],
+    "unlocks": [
+      "Первообразная",
+      "определённый интеграл и формула Ньютона — Лейбница"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5220
+  },
+  {
+    "path": "/content/medicine/action-potential-guyton.md",
+    "id": "med-action-potential-guyton",
+    "domain": "encyclopedia",
+    "subject": "Медицина и физиология",
+    "topicGroup": "Нейробиология и электрофизиология",
+    "difficulty": "depth",
+    "ageRating": "0+",
+    "levelTag": "Advanced • Guyton & Hall (Электрофизиология)",
+    "title": "Потенциал действия нейрона, ионные каналы и сальтаторное проведение",
+    "subtitle": "Как живая клетка создаёт электрический разряд за 1 миллисекунду, как работает натрий-калиевый насос и каким образом лидокаин блокирует боль у стоматолога",
+    "readTime": "13 мин",
+    "requires": [
+      "Синапс",
+      "нейромедиаторы и рецепторы: как нейроны общаются и как работают лекарства"
+    ],
+    "unlocks": [
+      "Проводящая система сердца",
+      "автоматизм и клиническое чтение ЭКГ"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 7336
+  },
+  {
+    "path": "/content/medicine/heart-conduction-ecg-guyton.md",
+    "id": "med-heart-ecg-guyton",
+    "domain": "encyclopedia",
+    "subject": "Медицина и физиология",
+    "topicGroup": "Кардиология и физиология",
+    "difficulty": "depth",
+    "ageRating": "0+",
+    "levelTag": "Advanced • Guyton & Dubin",
+    "title": "Проводящая система сердца, автоматизм и клиническое чтение ЭКГ",
+    "subtitle": "Ионные механизмы водителя ритма, физиологическая задержка в АВ-узле и пошаговый алгоритм расшифровки кардиограммы",
+    "readTime": "15 мин",
+    "requires": [
+      "Потенциал действия нейрона и работа ионных каналов"
+    ],
+    "unlocks": [
+      "Нарушения ритма и блокады пучка Гиса",
+      "Гемодинамика и артериальное давление"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5305
+  },
+  {
+    "path": "/content/medicine/nootropics-and-fungi-myth.md",
+    "id": "med-nootropics-evidence",
+    "domain": "encyclopedia",
+    "subject": "Медицина и физиология",
+    "topicGroup": "Доказательная медицина",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Доказательная медицина и РКИ",
+    "title": "Ноотропы, адаптогены и грибные экстракты: что говорят клинические исследования",
+    "subtitle": "Почему эффекты нейропротекции в лабораторной пробирке (in vitro) не превращаются в «таблетку для разгона интеллекта» и как проверять препараты по базам PubMed и Cochrane",
+    "readTime": "12 мин",
+    "requires": [
+      "Синапс",
+      "нейромедиаторы и рецепторы: как нейроны общаются и как работают лекарства"
+    ],
+    "unlocks": [
+      "Потенциал действия нейрона и работа ионных каналов"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6796
+  },
+  {
+    "path": "/content/medicine/reproductive-physiology-endocrinology.md",
+    "id": "med-reproductive-physiology-18plus",
+    "domain": "encyclopedia",
+    "subject": "Медицина и физиология",
+    "topicGroup": "Эндокринология и репродуктивная система",
+    "difficulty": "depth",
+    "ageRating": "18+",
+    "levelTag": "Advanced • Guyton & Hall (18+ Академический курс)",
+    "title": "Репродуктивная эндокринология и физиология половой системы человека",
+    "subtitle": "Иерархия гипоталамо-гипофизарно-гонадной оси, биосинтез стероидных гормонов из холестерина, фазы овариально-менструального цикла и механизмы обратной связи",
+    "readTime": "14 мин",
+    "requires": [
+      "Потенциал действия нейрона",
+      "ионные каналы и сальтаторное проведение"
+    ],
+    "unlocks": [
+      "Клиническая эндокринология",
+      "Фармакология гормональных препаратов"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 6804
+  },
+  {
+    "path": "/content/medicine/synapse-neurotransmitters.md",
+    "id": "med-synapse",
+    "domain": "encyclopedia",
+    "subject": "Медицина и физиология",
+    "topicGroup": "Нейробиология и электрофизиология",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Guyton & Hall (Синапсы)",
+    "title": "Синапс, нейромедиаторы и рецепторы: как нейроны общаются и как работают лекарства",
+    "subtitle": "Молекулярный механизм передачи сигнала через синаптическую щель, баланс глутамата и ГАМК, дофаминовая система мотивации и фармакология агонистов и антагонистов",
+    "readTime": "13 мин",
+    "requires": [
+      "Строение клетки",
+      "Ионы и электрический заряд"
+    ],
+    "unlocks": [
+      "Потенциал действия нейрона и работа ионных каналов"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 7086
+  },
+  {
+    "path": "/content/physics/newton-laws-feynman.md",
+    "id": "phys-newton-laws",
+    "domain": "school",
+    "subject": "Физика",
+    "topicGroup": "Классическая механика",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Механика (Фейнман)",
+    "title": "Три закона Ньютона, инерциальные системы отсчёта и равнодействующая сил",
+    "subtitle": "Почему тело движется само по себе без силы, как раскладывать силы на оси координат при движении по наклонной плоскости и почему силы действия и противодействия не уравновешивают друг друга",
+    "readTime": "12 мин",
+    "requires": [
+      "Векторы и проекции",
+      "Скорость и ускорение"
+    ],
+    "unlocks": [
+      "Законы Кеплера",
+      "космические скорости и орбитальная механика"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5928
+  },
+  {
+    "path": "/content/physics/ohm-law.md",
+    "id": "phys-ohm-law",
+    "domain": "school",
+    "subject": "Физика",
+    "topicGroup": "Электричество и цепи",
+    "difficulty": "mechanics",
+    "ageRating": "0+",
+    "levelTag": "Intermediate • Полный курс цепей",
+    "title": "Закон Ома, ЭДС источника и правила Кирхгофа: полное руководство по цепям",
+    "subtitle": "От физической природы электрического тока в металлах до расчёта полных цепей с внутренним сопротивлением и разветвлённых схем",
+    "readTime": "14 мин",
+    "requires": [
+      "Базовая арифметика",
+      "Пропорции",
+      "Энергия и работа"
+    ],
+    "unlocks": [
+      "Мощность и тепловое действие тока (Закон Джоуля — Ленца)",
+      "Электромагнетизм"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 5704
+  },
+  {
+    "path": "/content/physics/thermodynamics-entropy-carnot.md",
+    "id": "phys-thermodynamics-entropy-carnot",
+    "domain": "school",
+    "subject": "Физика",
+    "topicGroup": "Молекулярная физика и термодинамика",
+    "difficulty": "depth",
+    "ageRating": "0+",
+    "levelTag": "Advanced • Тепловые машины",
+    "title": "Законы термодинамики, энтропия и предельный КПД цикла Карно",
+    "subtitle": "Почему нельзя построить вечный двигатель, куда уходит тепло в любом моторе и что такое стрела времени",
+    "readTime": "10 мин",
+    "requires": [
+      "Три закона Ньютона без заучивания формулировок",
+      "Энергия и работа"
+    ],
+    "unlocks": [
+      "Эволюция звёзд и космология",
+      "Статистическая физика"
+    ],
+    "authorName": "Walter",
+    "authorNick": "walter",
+    "charCount": 2564
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "name": "Prisma — Открытая энциклопедия и база знаний",
+  "short_name": "Prisma",
+  "description": "Открытая образовательная база знаний и энциклопедия без рекламы, классов и нейрослопа",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F6F2EA",
+  "theme_color": "#C86248",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
